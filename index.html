@@ -445,7 +445,7 @@ function perm(key, n){
   return S.perm[key];
 }
 const FOLD={"Ą":"A","Ć":"C","Ę":"E","Ł":"L","Ń":"N","Ó":"O","Ś":"S","Ź":"Z","Ż":"Z","Ä":"A","Ö":"O","Ü":"U","ß":"SS","Á":"A","É":"E","Í":"I","Ñ":"N","Ú":"U"};
-const norm = s => String(s||"").toUpperCase().replace(/[ĄĆĘŁŃÓŚŹŻÄÖÜßÁÉÍÑÚ]/g,c=>FOLD[c]||c).replace(/AE/g,"A").replace(/OE/g,"O").replace(/UE/g,"U").replace(/,/g,".").replace(/[\s'’_\-]/g,"").replace(/\.$/,"").replace(/^0+(?=\d)/,"");
+const norm = s => String(s||"").toUpperCase().replace(/[ĄĆĘŁŃÓŚŹŻÄÖÜßÁÉÍÑÚ]/g,c=>FOLD[c]||c).replace(/AE/g,"A").replace(/OE/g,"O").replace(/UE/g,"U").replace(/,/g,".").replace(/[−–]/g,"-").replace(/[\s'’_]/g,"").replace(/-(?!\d)/g,"").replace(/\.$/,"").replace(/^0+(?=\d)/,"");
 
 // ---------- scoring ----------
 function partResult(p, a){
